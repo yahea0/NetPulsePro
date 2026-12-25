@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NetPulse" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg_obsidian</item>
+        <item name="android:colorBackground">@color/bg_obsidian</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:textColorPrimary">@color/pure_white</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorAccent">@color/pure_white</item>
+        <item name="android:dialogTheme">@style/Theme.NetPulse.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.NetPulse.Dialog</item>
+    </style>
+
+    <style name="Theme.NetPulse.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_glass_card_active</item>
+        <item name="android:textColorPrimary">@color/pure_white</item>
+        <item name="android:textColorSecondary">@color/silver</item>
+        <item name="android:colorAccent">@color/pure_white</item>
+    </style>
+</resources>

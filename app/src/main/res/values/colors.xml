@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_obsidian">#040405</color>
+    <color name="bg_sheet">#0F0F12</color>
+    <color name="glass_fill_start">#20FFFFFF</color>
+    <color name="glass_fill_end">#0BFFFFFF</color>
+    <color name="glass_stroke">#33FFFFFF</color>
+    <color name="glass_stroke_strong">#66FFFFFF</color>
+    <color name="glass_active_start">#33FFFFFF</color>
+    <color name="glass_active_end">#16FFFFFF</color>
+    <color name="glass_nav_bg">#CC0A0A0D</color>
+
+    <color name="pure_white">#FFFFFF</color>
+    <color name="off_white">#F1F2F4</color>
+    <color name="silver">#C4C7CE</color>
+    <color name="muted">#858A94</color>
+    <color name="dim">#4D515A</color>
+    <color name="pure_black">#000000</color>
+    <color name="divider">#1AFFFFFF</color>
+    <color name="danger_mono">#D6D6D6</color>
+</resources>

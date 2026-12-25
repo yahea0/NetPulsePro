@@ -1,0 +1,1489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_obsidian"
+    android:layoutDirection="rtl">
+
+    <View
+        android:id="@+id/orbTop"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-90dp"
+        android:layout_marginEnd="-70dp"
+        android:background="@drawable/bg_orb_ambient"
+        android:alpha="0.85" />
+
+    <View
+        android:id="@+id/orbMid"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_gravity="center_vertical|start"
+        android:layout_marginStart="-110dp"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/bg_orb_ambient"
+        android:alpha="0.55" />
+
+    <View
+        android:id="@+id/orbBottom"
+        android:layout_width="260dp"
+        android:layout_height="260dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginBottom="-80dp"
+        android:layout_marginEnd="-60dp"
+        android:background="@drawable/bg_orb_ambient"
+        android:alpha="0.45" />
+
+    <LinearLayout
+        android:id="@+id/contentColumn"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="NETPULSE PRO"
+                    android:textColor="@color/pure_white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"
+                    android:textDirection="ltr" />
+
+                <TextView
+                    android:id="@+id/tvHeaderSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DWR-921 • رامي ليفي 3G"
+                    android:textColor="@color/muted"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● متوقف"
+                android:textColor="@color/silver"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_glass_pill"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- TAB 1: HOME -->
+            <ScrollView
+                android:id="@+id/tabHome"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbars="none"
+                android:clipToPadding="false"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="110dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Hero Power & Ping Card -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:background="@drawable/bg_glass_card"
+                        android:paddingTop="22dp"
+                        android:paddingBottom="18dp"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp">
+
+                        <FrameLayout
+                            android:layout_width="136dp"
+                            android:layout_height="136dp">
+
+                            <View
+                                android:id="@+id/powerPulseRing"
+                                android:layout_width="136dp"
+                                android:layout_height="136dp"
+                                android:background="@drawable/bg_orb_ambient"
+                                android:alpha="0.0" />
+
+                            <FrameLayout
+                                android:id="@+id/btnPower"
+                                android:layout_width="124dp"
+                                android:layout_height="124dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_btn_power_off"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:orientation="vertical">
+
+                                    <ImageView
+                                        android:id="@+id/ivPowerIcon"
+                                        android:layout_width="34dp"
+                                        android:layout_height="34dp"
+                                        android:src="@drawable/ic_power"
+                                        android:contentDescription="تشغيل" />
+
+                                    <TextView
+                                        android:id="@+id/tvPowerLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="تشغيل"
+                                        android:textColor="@color/pure_white"
+                                        android:textSize="13sp"
+                                        android:textStyle="bold"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+                            </FrameLayout>
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="bottom"
+                            android:layout_marginTop="12dp"
+                            android:layoutDirection="ltr">
+
+                            <TextView
+                                android:id="@+id/tvHeroPing"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="--"
+                                android:textColor="@color/pure_white"
+                                android:textSize="48sp"
+                                android:textStyle="bold"
+                                android:fontFeatureSettings="tnum"
+                                android:includeFontPadding="false" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=" ms"
+                                android:textColor="@color/muted"
+                                android:textSize="16sp"
+                                android:layout_marginBottom="9dp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvHeroTarget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="الهدف: تلقائي (Cloudflare Edge)"
+                            android:textColor="@color/silver"
+                            android:textSize="12sp"
+                            android:layout_marginTop="2dp" />
+
+                        <TextView
+                            android:id="@+id/tvRouterPingLine"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="بوابة الراوتر: جاري الكشف..."
+                            android:textColor="@color/muted"
+                            android:textSize="11sp"
+                            android:fontFeatureSettings="tnum"
+                            android:layout_marginTop="4dp" />
+
+                        <com.netpulse.pro.SparklineView
+                            android:id="@+id/sparkline"
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:layout_marginTop="14dp" />
+
+                        <!-- Metrics row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="12dp"
+                            android:baselineAligned="false">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="الأدنى"
+                                    android:textColor="@color/muted"
+                                    android:textSize="10sp" />
+                                <TextView
+                                    android:id="@+id/tvStatMin"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="--"
+                                    android:textColor="@color/pure_white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textDirection="ltr" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="المتوسط"
+                                    android:textColor="@color/muted"
+                                    android:textSize="10sp" />
+                                <TextView
+                                    android:id="@+id/tvStatAvg"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="--"
+                                    android:textColor="@color/pure_white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textDirection="ltr" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="التذبذب"
+                                    android:textColor="@color/muted"
+                                    android:textSize="10sp" />
+                                <TextView
+                                    android:id="@+id/tvStatJitter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="--"
+                                    android:textColor="@color/pure_white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textDirection="ltr" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="الفقد"
+                                    android:textColor="@color/muted"
+                                    android:textSize="10sp" />
+                                <TextView
+                                    android:id="@+id/tvStatLoss"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0%"
+                                    android:textColor="@color/pure_white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textDirection="ltr" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Quick Status Strip: Active DNS + Session Data -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp"
+                        android:baselineAligned="false">
+
+                        <LinearLayout
+                            android:id="@+id/cardQuickDns"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:background="@drawable/bg_glass_card"
+                            android:padding="14dp"
+                            android:layout_marginEnd="6dp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="DNS النشط"
+                                android:textColor="@color/muted"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvQuickDnsName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="غير مفعل"
+                                android:textColor="@color/pure_white"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:singleLine="true"
+                                android:ellipsize="end"
+                                android:layout_marginTop="4dp" />
+
+                            <TextView
+                                android:id="@+id/tvQuickDnsIp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="اضغط للفحص والتفعيل"
+                                android:textColor="@color/silver"
+                                android:textSize="11sp"
+                                android:fontFeatureSettings="tnum"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/cardQuickData"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:background="@drawable/bg_glass_card"
+                            android:padding="14dp"
+                            android:layout_marginStart="6dp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="استهلاك الجلسة"
+                                android:textColor="@color/muted"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvQuickData"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0 KB"
+                                android:textColor="@color/pure_white"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:fontFeatureSettings="tnum"
+                                android:textDirection="ltr"
+                                android:layout_marginTop="4dp" />
+
+                            <TextView
+                                android:id="@+id/tvQuickPackets"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0 نبضة • 00:00"
+                                android:textColor="@color/silver"
+                                android:textSize="11sp"
+                                android:fontFeatureSettings="tnum"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Interval Control Card -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_glass_card"
+                        android:padding="16dp"
+                        android:layout_marginTop="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="فاصل الإرسال (Keep-Alive)"
+                                android:textColor="@color/pure_white"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvIntervalValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1.0 ثانية (1000 ms)"
+                                android:textColor="@color/pure_black"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:fontFeatureSettings="tnum"
+                                android:background="@drawable/bg_glass_pill_white"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="4dp" />
+                        </LinearLayout>
+
+                        <SeekBar
+                            android:id="@+id/seekInterval"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:max="10000"
+                            android:progress="1000"
+                            android:progressDrawable="@drawable/seekbar_track"
+                            android:thumb="@drawable/seekbar_thumb"
+                            android:splitTrack="false"
+                            android:layout_marginTop="12dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:id="@+id/btnPreset500"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="0.5ث"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_glass_pill"
+                                android:layout_marginEnd="5dp" />
+
+                            <TextView
+                                android:id="@+id/btnPreset1000"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="1ث"
+                                android:textColor="@color/pure_black"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill_white"
+                                android:layout_marginEnd="5dp" />
+
+                            <TextView
+                                android:id="@+id/btnPreset2000"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="2ث"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_glass_pill"
+                                android:layout_marginEnd="5dp" />
+
+                            <TextView
+                                android:id="@+id/btnPreset3000"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="3ث"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_glass_pill"
+                                android:layout_marginEnd="5dp" />
+
+                            <TextView
+                                android:id="@+id/btnPreset5000"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="5ث"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_glass_pill" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="12dp">
+
+                            <EditText
+                                android:id="@+id/etCustomMs"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="1"
+                                android:hint="مخصص بالملي ثانية (250 - 60000)"
+                                android:textColorHint="@color/dim"
+                                android:textColor="@color/pure_white"
+                                android:textSize="12sp"
+                                android:inputType="number"
+                                android:textDirection="ltr"
+                                android:gravity="center"
+                                android:background="@drawable/bg_glass_input"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:layout_marginEnd="8dp" />
+
+                            <TextView
+                                android:id="@+id/btnApplyMs"
+                                android:layout_width="76dp"
+                                android:layout_height="40dp"
+                                android:gravity="center"
+                                android:text="تطبيق"
+                                android:textColor="@color/pure_black"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill_white" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvEstHourly"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="الصرف التقديري: ~0.42 MB في الساعة"
+                            android:textColor="@color/muted"
+                            android:textSize="11sp"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+
+                    <!-- Protocol Selector Card -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_glass_card"
+                        android:padding="16dp"
+                        android:layout_marginTop="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="بروتوكول النبضة"
+                            android:textColor="@color/pure_white"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:id="@+id/btnProtoDns"
+                                android:layout_width="0dp"
+                                android:layout_height="38dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="UDP DNS"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/pure_black"
+                                android:background="@drawable/bg_glass_pill_white"
+                                android:layout_marginEnd="6dp" />
+
+                            <TextView
+                                android:id="@+id/btnProtoTcp"
+                                android:layout_width="0dp"
+                                android:layout_height="38dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="TCP 443"
+                                android:textSize="12sp"
+                                android:textColor="@color/silver"
+                                android:background="@drawable/bg_glass_pill" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+
+                            <TextView
+                                android:id="@+id/btnProtoHttp"
+                                android:layout_width="0dp"
+                                android:layout_height="38dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="HTTP 204"
+                                android:textSize="12sp"
+                                android:textColor="@color/silver"
+                                android:background="@drawable/bg_glass_pill"
+                                android:layout_marginEnd="6dp" />
+
+                            <TextView
+                                android:id="@+id/btnProtoDual"
+                                android:layout_width="0dp"
+                                android:layout_height="38dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="راوتر + نت"
+                                android:textSize="12sp"
+                                android:textColor="@color/silver"
+                                android:background="@drawable/bg_glass_pill" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvProtoDesc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="UDP DNS هو الأخف لاستهلاك الشريحة ويمنع نوم إشارة 3G في رامي ليفي."
+                            android:textColor="@color/muted"
+                            android:textSize="11sp"
+                            android:layout_marginTop="10dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- TAB 2: DNS -->
+            <ScrollView
+                android:id="@+id/tabDns"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                android:scrollbars="none"
+                android:clipToPadding="false"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="110dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_glass_card"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_shield_check"
+                                android:contentDescription="DNS" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="محرك DNS المحلي السريع"
+                                android:textColor="@color/pure_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:layout_marginStart="8dp" />
+
+                            <TextView
+                                android:id="@+id/tvDnsVpnState"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="متوقف"
+                                android:textColor="@color/silver"
+                                android:textSize="11sp"
+                                android:background="@drawable/bg_glass_pill"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="4dp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvDnsActiveDetails"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="توجيه DNS فقط عبر نفق محلي خفيف (10.99.99.1) مع كاش بالذاكرة دون التأثير على سرعة الألعاب أو التصفح."
+                            android:textColor="@color/silver"
+                            android:textSize="12sp"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:id="@+id/tvDnsCacheStats"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="طلبات محلولة: 0 • من الكاش: 0"
+                            android:textColor="@color/muted"
+                            android:textSize="11sp"
+                            android:fontFeatureSettings="tnum"
+                            android:layout_marginTop="6dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="12dp">
+
+                            <TextView
+                                android:id="@+id/btnAutoBestDns"
+                                android:layout_width="0dp"
+                                android:layout_height="42dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="فحص وتفعيل الأسرع فوراً"
+                                android:textColor="@color/pure_black"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill_white"
+                                android:layout_marginEnd="8dp" />
+
+                            <TextView
+                                android:id="@+id/btnStopDns"
+                                android:layout_width="86dp"
+                                android:layout_height="42dp"
+                                android:gravity="center"
+                                android:text="إيقاف"
+                                android:textColor="@color/pure_white"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+
+                            <TextView
+                                android:id="@+id/btnScanDns"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="فحص الكل بدون تفعيل"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp"
+                                android:background="@drawable/bg_glass_pill" />
+                        </LinearLayout>
+
+                        <ProgressBar
+                            android:id="@+id/progressDns"
+                            style="@android:style/Widget.ProgressBar.Horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="5dp"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressDrawable="@drawable/progress_glass"
+                            android:layout_marginTop="12dp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="قائمة خوادم DNS مرتبة حسب الأسرع"
+                        android:textColor="@color/muted"
+                        android:textSize="12sp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="8dp"
+                        android:layout_marginStart="4dp" />
+
+                    <LinearLayout
+                        android:id="@+id/listDnsContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- TAB 3: SERVERS -->
+            <ScrollView
+                android:id="@+id/tabServers"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                android:scrollbars="none"
+                android:clipToPadding="false"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="110dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_glass_card"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="أقرب وأسرع خادم من موقعك"
+                            android:textColor="@color/pure_white"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvBestServerSummary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="يقيس زمن استجابة TCP الحقيقي إلى تل أبيب وأوروبا ويثبّت المحرك على الأقل بنج."
+                            android:textColor="@color/silver"
+                            android:textSize="12sp"
+                            android:layout_marginTop="6dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="12dp">
+
+                            <TextView
+                                android:id="@+id/btnScanServers"
+                                android:layout_width="0dp"
+                                android:layout_height="42dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="فحص جميع الخوادم"
+                                android:textColor="@color/pure_black"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill_white"
+                                android:layout_marginEnd="8dp" />
+
+                            <TextView
+                                android:id="@+id/btnLockBestServer"
+                                android:layout_width="118dp"
+                                android:layout_height="42dp"
+                                android:gravity="center"
+                                android:text="قفل الأسرع"
+                                android:textColor="@color/pure_white"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill" />
+                        </LinearLayout>
+
+                        <ProgressBar
+                            android:id="@+id/progressServers"
+                            style="@android:style/Widget.ProgressBar.Horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="5dp"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressDrawable="@drawable/progress_glass"
+                            android:layout_marginTop="12dp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="اضغط على أي خادم لقفله كهدف للنبضات"
+                        android:textColor="@color/muted"
+                        android:textSize="12sp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="8dp"
+                        android:layout_marginStart="4dp" />
+
+                    <LinearLayout
+                        android:id="@+id/listServersContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- TAB 4: DATA & SYSTEM -->
+            <ScrollView
+                android:id="@+id/tabData"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                android:scrollbars="none"
+                android:clipToPadding="false"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="110dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Data Counter Ring Card -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:background="@drawable/bg_glass_card"
+                        android:padding="18dp">
+
+                        <FrameLayout
+                            android:layout_width="176dp"
+                            android:layout_height="176dp">
+
+                            <com.netpulse.pro.DataRingView
+                                android:id="@+id/dataRing"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="إجمالي الصرف"
+                                    android:textColor="@color/muted"
+                                    android:textSize="11sp" />
+
+                                <TextView
+                                    android:id="@+id/tvDataTotal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 KB"
+                                    android:textColor="@color/pure_white"
+                                    android:textSize="22sp"
+                                    android:textStyle="bold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textDirection="ltr"
+                                    android:layout_marginTop="2dp" />
+
+                                <TextView
+                                    android:id="@+id/tvDataUptime"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="00:00:00"
+                                    android:textColor="@color/silver"
+                                    android:textSize="11sp"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textDirection="ltr"
+                                    android:layout_marginTop="2dp" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="14dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="الجلسة"
+                                    android:textColor="@color/muted"
+                                    android:textSize="11sp" />
+                                <TextView
+                                    android:id="@+id/tvDataSession"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 KB"
+                                    android:textColor="@color/pure_white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textDirection="ltr" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="اليوم"
+                                    android:textColor="@color/muted"
+                                    android:textSize="11sp" />
+                                <TextView
+                                    android:id="@+id/tvDataToday"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 KB"
+                                    android:textColor="@color/pure_white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textDirection="ltr" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="بالساعة"
+                                    android:textColor="@color/muted"
+                                    android:textSize="11sp" />
+                                <TextView
+                                    android:id="@+id/tvDataRate"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 KB/h"
+                                    android:textColor="@color/pure_white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textDirection="ltr" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/divider"
+                            android:layout_marginTop="14dp"
+                            android:layout_marginBottom="12dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvDataTx"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="إرسال ↑ 0 KB"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp"
+                                android:fontFeatureSettings="tnum" />
+
+                            <TextView
+                                android:id="@+id/tvDataRx"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="استقبال ↓ 0 KB"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp"
+                                android:fontFeatureSettings="tnum" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvDataPacketsDetail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="الحزم: 0 مرسلة • 0 ناجحة • 0 مفقودة"
+                            android:textColor="@color/muted"
+                            android:textSize="11sp"
+                            android:fontFeatureSettings="tnum"
+                            android:layout_marginTop="8dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="14dp">
+
+                            <TextView
+                                android:id="@+id/btnClearDataDialog"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:gravity="center"
+                                android:text="مسح السجل أو تصفير العداد"
+                                android:textColor="@color/pure_white"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Background Survival (Realme UI 4.0) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_glass_card"
+                        android:padding="16dp"
+                        android:layout_marginTop="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="حماية العمل بالخلفية (Realme UI 4.0)"
+                            android:textColor="@color/pure_white"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="تأكد من تفعيل الخيارات التالية حتى لا يغلق النظام التطبيق أبداً."
+                            android:textColor="@color/muted"
+                            android:textSize="11sp"
+                            android:layout_marginTop="3dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="12dp">
+
+                            <TextView
+                                android:id="@+id/tvBatteryStatus"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="استثناء البطارية: غير مفعل"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/btnBatteryAllow"
+                                android:layout_width="wrap_content"
+                                android:layout_height="34dp"
+                                android:gravity="center"
+                                android:text="تفعيل"
+                                android:textColor="@color/pure_black"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill_white"
+                                android:paddingStart="16dp"
+                                android:paddingEnd="16dp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:id="@+id/tvNotifStatus"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="إذن الإشعارات: غير مفعل"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/btnNotifAllow"
+                                android:layout_width="wrap_content"
+                                android:layout_height="34dp"
+                                android:gravity="center"
+                                android:text="سماح"
+                                android:textColor="@color/pure_black"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill_white"
+                                android:paddingStart="16dp"
+                                android:paddingEnd="16dp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="تشغيل تلقائي بعد إعادة تشغيل الهاتف"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/btnToggleBoot"
+                                android:layout_width="72dp"
+                                android:layout_height="32dp"
+                                android:gravity="center"
+                                android:text="مفعل"
+                                android:textColor="@color/pure_black"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill_white" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="إعادة التشغيل عند السحب من التطبيقات"
+                                android:textColor="@color/silver"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/btnToggleAutoRestart"
+                                android:layout_width="72dp"
+                                android:layout_height="32dp"
+                                android:gravity="center"
+                                android:text="مفعل"
+                                android:textColor="@color/pure_black"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_glass_pill_white" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/btnOpenAppInfo"
+                            android:layout_width="match_parent"
+                            android:layout_height="38dp"
+                            android:gravity="center"
+                            android:text="فتح إعدادات التطبيق (للسماح بالنشاط بالخلفية)"
+                            android:textColor="@color/silver"
+                            android:textSize="11sp"
+                            android:background="@drawable/bg_glass_pill"
+                            android:layout_marginTop="12dp" />
+                    </LinearLayout>
+
+                    <!-- History Log Card -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_glass_card"
+                        android:padding="16dp"
+                        android:layout_marginTop="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="سجل الأحداث"
+                                android:textColor="@color/pure_white"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvLogCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0 حدث"
+                                android:textColor="@color/muted"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/listLogsContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginTop="10dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Floating Monochrome Glass Bottom Navigation -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_glass_nav"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <LinearLayout
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:background="@drawable/bg_glass_pill_white"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivNavHome"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_nav_home"
+                android:tint="@color/pure_black"
+                android:contentDescription="@string/nav_home" />
+
+            <TextView
+                android:id="@+id/tvNavHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/nav_home"
+                android:textColor="@color/pure_black"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navDns"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivNavDns"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_nav_dns"
+                android:tint="@color/silver"
+                android:contentDescription="@string/nav_dns" />
+
+            <TextView
+                android:id="@+id/tvNavDns"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/nav_dns"
+                android:textColor="@color/silver"
+                android:textSize="10sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navServers"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivNavServers"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_nav_server"
+                android:tint="@color/silver"
+                android:contentDescription="@string/nav_servers" />
+
+            <TextView
+                android:id="@+id/tvNavServers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/nav_servers"
+                android:textColor="@color/silver"
+                android:textSize="10sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navData"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivNavData"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_nav_data"
+                android:tint="@color/silver"
+                android:contentDescription="@string/nav_data" />
+
+            <TextView
+                android:id="@+id/tvNavData"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/nav_data"
+                android:textColor="@color/silver"
+                android:textSize="10sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
